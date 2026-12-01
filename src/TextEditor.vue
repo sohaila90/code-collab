@@ -2,7 +2,8 @@
 import { ref, computed, watch } from "vue";
 import EditorToolbar from "./EditorToolbar.vue";
 
-defineProps<{ userName: string; appName: string }>();
+// FJERN USERNAME
+defineProps<{ appName: string }>();
 
 const text = ref(localStorage.getItem("utkast") ?? "");
 watch(text, (ny) => {
@@ -13,7 +14,8 @@ const charCount = computed(() => text.value.length);
 
 <template>
   <section>
-    <EditorToolbar :user-name="userName" :char-count="charCount" :app-name="appName" />
+    <!-- OG fjern username her også -->
+    <EditorToolbar :char-count="charCount" :app-name="appName" />
     <textarea v-model="text" placeholder="Skriv koden din her.." />
   </section>
 </template>

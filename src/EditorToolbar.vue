@@ -1,10 +1,20 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, provide, readonly, ref } from "vue";
+import { setUserNameKey, userNameKey } from "./injection-keys";
 
-const props = defineProps<{ userName: string; charCount: number; appName: string }>();
+// FJERN username fra props
+defineProps<{ charCount: number; appName: string }>();
+// OG injiser den
+// const userName = inject<Ref<string>>("userName", ref(""));
+
+const userName = ref("");
+provide(userNameKey, readonly(userName));
+provide(setUserNameKey, (name: string) => {
+  userName.value = name;
+});
 
 const statusText = computed(() =>
-  props.userName ? `${props.userName} redigerer` : "Skriv navnet ditt for å starte",
+  userName.value ? `${userName.value} redigerer` : "Skriv navnet ditt for å starte",
 );
 </script>
 
